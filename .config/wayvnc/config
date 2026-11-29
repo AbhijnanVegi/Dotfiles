@@ -1,0 +1,8 @@
+address=100.69.238.46
+port=5900
+enable_auth=true
+enable_pam=true
+relax_encryption=true
+certificate_file=/home/vegi/.local/share/wayvnc/tls_cert.pem
+private_key_file=/home/vegi/.local/share/wayvnc/tls_key.pem
+rsa_private_key_file=/home/vegi/.local/share/wayvnc/rsa_key.pem

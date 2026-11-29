@@ -35,6 +35,7 @@ for dir in \
     .config/fuzzel \
     .config/qt5ct \
     .config/qt6ct \
+    .config/wayvnc \
     Pictures/Wallpapers
 do
     link_item "$dir"
@@ -45,6 +46,7 @@ for file in \
     .config/fcitx5/profile \
     .config/fcitx5/conf/clipboard.conf \
     .config/fcitx5/conf/xcb.conf \
+    .config/systemd/user/wayvnc.service \
     .local/state/noctalia/settings.toml \
     .local/state/noctalia/state.toml \
     .XCompose \
@@ -56,6 +58,22 @@ done
 
 if [[ "$backed_up" -eq 1 ]]; then
     printf 'Existing files backed up to %s\n' "$BACKUP_DIR"
+fi
+
+if command -v openssl >/dev/null 2>&1; then
+    mkdir -p "$HOME/.local/share/wayvnc"
+    chmod 700 "$HOME/.local/share/wayvnc"
+    if [[ ! -f "$HOME/.local/share/wayvnc/tls_key.pem" ]]; then
+        openssl req -x509 -newkey rsa:2048 -sha256 -days 3650 -nodes \
+            -keyout "$HOME/.local/share/wayvnc/tls_key.pem" \
+            -out "$HOME/.local/share/wayvnc/tls_cert.pem" \
+            -subj "/CN=$(hostname)" >/dev/null 2>&1
+        chmod 600 "$HOME/.local/share/wayvnc/tls_key.pem"
+    fi
+    if [[ ! -f "$HOME/.local/share/wayvnc/rsa_key.pem" ]]; then
+        openssl genrsa -traditional -out "$HOME/.local/share/wayvnc/rsa_key.pem" 2048 >/dev/null 2>&1
+        chmod 600 "$HOME/.local/share/wayvnc/rsa_key.pem"
+    fi
 fi
 
 cat <<'EOF'

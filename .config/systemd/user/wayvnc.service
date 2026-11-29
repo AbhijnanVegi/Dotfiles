@@ -1,0 +1,12 @@
+[Unit]
+Description=VNC server for Hyprland (Tailscale)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/wayvnc -o DP-2 -g -f 60 -r
+Restart=on-failure
+RestartSec=3s
+
+[Install]
+WantedBy=graphical-session.target
