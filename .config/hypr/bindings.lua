@@ -10,11 +10,15 @@ local docker = "uwsm-app -- xdg-terminal-exec lazydocker"
 local obsidian = "uwsm-app -- obsidian"
 local typora = "uwsm-app -- typora --enable-wayland-ime"
 local bitwarden = "uwsm-app -- bitwarden-desktop"
-local chatgpt = "uwsm-app -- zen-browser --new-window https://chatgpt.com"
-local grok = "uwsm-app -- zen-browser --new-window https://grok.com"
-local claude = "/home/vegi/.local/bin/ardia call littleArdia.open -p url=https://claude.com || uwsm-app -- /usr/bin/ardia https://claude.com"
-local gmail = "uwsm-app -- zen-browser --new-window https://gmail.com"
-local whatsapp = "uwsm-app -- zen-browser --new-window https://web.whatsapp.com/"
+local function little_ardia(url)
+    return "/home/vegi/.local/bin/ardia call littleArdia.open -p url=" .. url .. " || " .. browser .. " " .. url
+end
+
+local chatgpt = little_ardia("https://chatgpt.com")
+local grok = little_ardia("https://grok.com")
+local claude = little_ardia("https://claude.com")
+local gmail = little_ardia("https://gmail.com")
+local whatsapp = little_ardia("https://web.whatsapp.com/")
 
 hl.bind("SUPER + ALT + RETURN", hl.dsp.exec_cmd("uwsm-app -- xdg-terminal-exec tmux new"), { desc = "Tmux" })
 hl.bind("SUPER + RETURN", hl.dsp.exec_cmd(terminal), { desc = "Terminal" })
