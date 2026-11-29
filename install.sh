@@ -47,8 +47,6 @@ for file in \
     .config/fcitx5/conf/xcb.conf \
     .local/state/noctalia/settings.toml \
     .local/state/noctalia/state.toml \
-    .cache/noctalia/HVE/hve_state.txt \
-    .cache/noctalia/HVE/overlay.lua \
     .XCompose \
     .bashrc \
     .bash_profile

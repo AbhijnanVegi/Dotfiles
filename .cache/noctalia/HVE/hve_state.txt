@@ -1,4 +1,0 @@
-isActive=true
-activeAnim=16_dinamico.conf
-activeBorder=
-activeShader=07_oled.frag

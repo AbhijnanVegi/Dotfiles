@@ -5,7 +5,20 @@ order = [ "main", "side" ]
 
     [bar.main]
     center = [ "clock" ]
-    end = [ "bar", "media", "tray", "notifications", "clipboard", "bar_2", "bluetooth", "volume", "keybinds", "widget", "control-center", "session" ]
+    end = [
+        "bar",
+        "media",
+        "tray",
+        "notifications",
+        "clipboard",
+        "bar_2",
+        "bluetooth",
+        "volume",
+        "keybinds",
+        "widget",
+        "control-center",
+        "session"
+    ]
     margin_edge = 0
     margin_ends = 0
     padding = 20
@@ -262,7 +275,6 @@ enabled = [
     "nightwatch75/file-search",
     "maddingo/hypr-layout-switcher",
     "vegi/tmux",
-    "linux-fertxo/hyprland-visual-editor",
     "noctalia/screen_recorder",
     "soulmanyes/workspace-restore"
 ]

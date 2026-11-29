@@ -8,7 +8,7 @@ Desktop configuration for **Hyprland** (Lua config), **Noctalia**, and **UWSM**.
 ## What's Tracked
 
 - **Hyprland (`.config/hypr/`):** Lua configuration (`hyprland.lua`, `autostart.lua`, `bindings.lua`, `bindings/*.lua`, `envs.lua`, `input.lua`, `looknfeel.lua`, `monitors.lua`, `noctalia.lua`, `session.lua`, `windows.lua`), window/workspace session restore (`scripts/session.py`), `hypridle.conf`, `hyprlock.conf`, `hyprsunset.conf`, `xdph.conf`, and `shaders/`.
-- **Noctalia (`.config/noctalia/`, `.local/state/noctalia/`, `.cache/noctalia/HVE/`):** `config.toml`, `settings.toml` (bars, widgets, theme, nightlight, enabled plugins), `state.toml`, and Hyprland Visual Editor (`HVE`) animation/OLED shader overlay.
+- **Noctalia (`.config/noctalia/`, `.local/state/noctalia/`):** `config.toml`, `settings.toml` (bars, widgets, theme, nightlight, enabled plugins), and `state.toml`.
 - **Session & Apps (`.config/uwsm/`, `.config/kitty/`, `.config/fuzzel/`, `.config/fcitx5/`, `.config/qt5ct/`, `.config/qt6ct/`):** UWSM environment, Kitty & Fuzzel configs, fcitx5 layout, Qt palette files, `.XCompose`, `.bashrc`, `.bash_profile`, and `Pictures/Wallpapers/`.
 
 ## Install
