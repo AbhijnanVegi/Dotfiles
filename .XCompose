@@ -1,0 +1,7 @@
+# XCompose file for special characters
+# Include system compose
+include "%L"
+
+# Identification
+<Multi_key> <space> <n> : ""
+<Multi_key> <space> <e> : ""

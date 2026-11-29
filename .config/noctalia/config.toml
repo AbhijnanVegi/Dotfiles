@@ -1,0 +1,290 @@
+# Noctalia configuration - Catppuccin Mocha theme
+
+# ── Shell ─────────────────────────────────────────────────────────────────────
+
+[shell]
+corner_radius_scale   = 1.0
+font_family           = "CaskaydiaMono Nerd Font"
+time_format           = "{:%H:%M}"
+date_format           = "%A, %x"
+offline_mode          = false
+telemetry_enabled     = false
+clipboard_enabled     = true
+clipboard_history_max_entries = 100
+clipboard_keep_from_closed_apps = true
+clipboard_auto_paste  = "auto"
+
+[shell.screenshot]
+skip_annotate_on_copy_save = false
+close_on_copy = true
+close_on_save = true
+
+[shell.animation]
+enabled = true
+speed   = 1.0
+
+[shell.shadow]
+direction = "down"
+alpha     = 0.55
+
+[shell.panel]
+transparency_mode     = "glass"
+borders               = true
+shadow                = true
+launcher_placement       = "floating"
+clipboard_placement      = "floating"
+control_center_placement = "floating"
+wallpaper_placement      = "attached"
+session_placement        = "attached"
+launcher_position        = "center"
+clipboard_position       = "center"
+
+[shell.launcher]
+categories    = true
+show_icons    = true
+show_app_origin_indicator = true
+compact       = false
+app_grid      = false
+sort_by_usage = true
+pinned        = ["firefox", "code", "kitty"]
+fetch_exchange_rates = false
+provider_prefix = "/"
+auto_paste = "auto"
+
+[shell.launcher.providers.calculator]
+prefix = "calc"
+global = true
+
+[shell.launcher.providers.emoji]
+prefix = "emo"
+
+[shell.launcher.providers.session]
+prefix = "session"
+global = false
+
+[shell.launcher.providers.wallpaper]
+prefix = "wall"
+
+[shell.launcher.providers.windows]
+prefix = "win"
+
+[shell.window_switcher]
+mru = true
+
+# ── Wallpaper ─────────────────────────────────────────────────────────────────
+
+[wallpaper]
+enabled             = true
+fill_mode           = "crop"
+fill_color          = ""
+transition          = ["fade", "wipe", "disc", "stripes", "zoom", "honeycomb"]
+transition_duration = 1500
+edge_smoothness     = 0.3
+transition_on_startup = false
+directory           = ""
+
+[wallpaper.default]
+path = ""
+
+[wallpaper.automation]
+enabled                    = false
+interval_seconds           = 1800
+order                      = "random"
+recursive                  = true
+
+# ── Theme ─────────────────────────────────────────────────────────────────────
+
+[theme]
+mode   = "dark"
+source = "builtin"
+builtin = "Catppuccin"
+pure_black_dark = false
+
+[theme.templates]
+enable_builtin_templates            = true
+builtin_ids                = []
+enable_community_templates = true
+community_ids              = ["alexander/screen-toolkit", "nightwatch75/file-search", "tmelik/system-monitor", "kenn/keybind-cheatsheet", "maddingo/hypr-layout-switcher", "icefish/phone-connect"]
+
+# ── Backdrop ──────────────────────────────────────────────────────────────────
+
+[backdrop]
+enabled                = false
+blur_intensity         = 0.5
+tint_intensity         = 0.3
+
+# ── Notifications ─────────────────────────────────────────────────────────────
+
+[notification]
+enable_daemon      = true
+show_app_name      = true
+show_actions       = true
+keep_dismissed_in_history = true
+layer              = "top"
+scale              = 1.0
+background_opacity = 0.97
+offset_x           = 20
+offset_y           = 8
+
+# ── OSD ───────────────────────────────────────────────────────────────────────
+
+[osd]
+position = "top_right"
+position_vertical = "top_center"
+orientation = "horizontal"
+scale = 1.0
+background_opacity = 0.97
+offset_x = 20
+offset_y = 8
+
+[osd.kinds]
+volume = true
+volume_output = true
+volume_input = true
+brightness = true
+wifi = true
+bluetooth = true
+power_profile = true
+caffeine = true
+nightlight = true
+dnd = true
+lock_keys = true
+keyboard_layout = true
+privacy = true
+
+# ── Lock Screen ───────────────────────────────────────────────────────────────
+
+[lockscreen]
+enabled                 = true
+blurred_desktop         = false
+blur_intensity          = 0.5
+tint_intensity          = 0.3
+
+# ── System Monitor ────────────────────────────────────────────────────────────
+
+[system.monitor]
+enabled = true
+cpu_poll_seconds = 2.0
+cpu_freq_activity_threshold = 2.5
+cpu_freq_critical_threshold = 4.5
+gpu_poll_seconds = 5.0
+memory_poll_seconds = 2.0
+network_poll_seconds = 3.0
+disk_poll_seconds = 10.0
+
+# ── Audio ─────────────────────────────────────────────────────────────────────
+
+[audio]
+enable_overdrive = false
+enable_sounds = false
+sound_volume = 0.5
+
+# ── Brightness ────────────────────────────────────────────────────────────────
+
+[brightness]
+enable_ddcutil = false
+
+# ── Night Light ───────────────────────────────────────────────────────────────
+
+[nightlight]
+enabled              = false
+force                = false
+temperature_day      = 6500
+temperature_night    = 4000
+
+# ── Idle ──────────────────────────────────────────────────────────────────────
+
+[idle.behavior.lock]
+timeout = 300
+action = "lock"
+enabled = true
+
+[idle.behavior.screen-off]
+timeout = 600
+action = "screen_off"
+enabled = true
+
+# ── Bar ───────────────────────────────────────────────────────────────────────
+
+[bar.main]
+position           = "top"
+thickness          = 34
+background_opacity = 1.0
+radius             = 0
+margin_ends        = 180
+margin_edge        = 10
+padding            = 14
+widget_spacing     = 6
+scale              = 1.0
+font_scale         = 1.0
+shadow             = true
+auto_hide          = false
+reserve_space      = true
+capsule            = false
+
+start  = ["launcher", "wallpaper", "workspaces"]
+center = ["clock"]
+end    = ["media", "tray", "notifications", "clipboard", "network", "bluetooth", "volume", "brightness", "battery", "file-search", "system-monitor", "hypr-layout-switcher", "screen-toolkit", "control-center", "session"]
+
+# ── Dock ──────────────────────────────────────────────────────────────────────
+
+[dock]
+enabled             = false
+position            = "bottom"
+icon_size           = 48
+main_axis_padding   = 16
+cross_axis_padding  = 8
+item_spacing        = 6
+background_opacity  = 0.88
+radius              = 0
+margin_ends         = 0
+margin_edge         = 8
+shadow              = true
+show_running        = true
+auto_hide           = false
+reserve_space       = true
+layer               = "top"
+active_scale        = 1.0
+inactive_scale      = 0.85
+magnification       = true
+magnification_scale = 1.45
+active_opacity      = 1.0
+inactive_opacity    = 0.85
+show_dots           = false
+show_instance_count = true
+pinned              = []
+
+# ── Calendar ──────────────────────────────────────────────────────────────────
+
+[calendar]
+enabled                     = false
+refresh_minutes             = 15
+event_date_format           = "%A %e %B"
+event_time_format           = "%H:%M"
+
+# ── Weather ───────────────────────────────────────────────────────────────────
+
+[weather]
+enabled         = true
+refresh_minutes = 30
+unit            = "celsius"
+effects         = true
+
+# ── Location ──────────────────────────────────────────────────────────────────
+
+[location]
+auto_locate      = true
+address          = ""
+
+# ── Keybinds ──────────────────────────────────────────────────────────────────
+
+[keybinds]
+validate = ["return", "kp_enter", "space"]
+cancel   = ["escape"]
+left     = ["left"]
+right    = ["right"]
+up       = ["up"]
+down     = ["down"]
+tab_next = ["tab"]
+tab_previous = ["shift+iso_left_tab"]
+delete   = ["del"]

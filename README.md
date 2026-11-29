@@ -1,33 +1,29 @@
 # Dotfiles
 
-## Requirements
+Desktop configuration for **Hyprland** (Lua config), **Noctalia**, and **UWSM**.
 
-- i3-gaps
+> [!NOTE]
+> The previous **i3 / polybar / xmonad / dwm** setup is archived on the [`i3`](../../tree/i3) branch.
 
-- maim
-- xclip (This and maim can be replaced with spectacle or any other ss application if installed)
-- polybar
-- rofi
-- Hack Nerd Fonts (nerd-fonts-hack)
-- picom-ibhagwan-git
-- Betterlockscreen
-- nm-applet (network-manager-applet)
-- kitty
-- feh
-- zathura (pdf-viewer)
-- qt5ct & kvantum for qt theming
-- lxappearance for gtk theming
-- [GTK Theme](https://github.com/EliverLara/Sweet)
+## What's Tracked
 
-## Instructions
+- **Hyprland (`.config/hypr/`):** Lua configuration (`hyprland.lua`, `autostart.lua`, `bindings.lua`, `bindings/*.lua`, `envs.lua`, `input.lua`, `looknfeel.lua`, `monitors.lua`, `noctalia.lua`, `session.lua`, `windows.lua`), window/workspace session restore (`scripts/session.py`), `hypridle.conf`, `hyprlock.conf`, `hyprsunset.conf`, `xdph.conf`, and `shaders/`.
+- **Noctalia (`.config/noctalia/`, `.local/state/noctalia/`, `.cache/noctalia/HVE/`):** `config.toml`, `settings.toml` (bars, widgets, theme, nightlight, enabled plugins), `state.toml`, and Hyprland Visual Editor (`HVE`) animation/OLED shader overlay.
+- **Session & Apps (`.config/uwsm/`, `.config/kitty/`, `.config/fuzzel/`, `.config/fcitx5/`, `.config/qt5ct/`, `.config/qt6ct/`):** UWSM environment, Kitty & Fuzzel configs, fcitx5 layout, Qt palette files, `.XCompose`, `.bashrc`, `.bash_profile`, and `Pictures/Wallpapers/`.
 
-1. Copy i3, picom, polybar, rofi to ~/.config
-2. Copy Scripts, Pictures to ~
-3. Install all dependencies
-4. Edit /etc/environments and set `QT_QPA_PLATFORMTHEME=qt5ct` and comment out `QT_STYLE_OVERRIDE=kvantum` if exists
-5. Set qt5ct theme to kvantum and set theme in kvantum
+## Install
 
-## Screenshots
-![image](https://user-images.githubusercontent.com/68379071/132095894-3284f335-6507-40d7-ae68-16d1dba94239.png)
-![image](https://user-images.githubusercontent.com/68379071/132096066-837e3f6e-6826-4ec9-b5ee-6e24a170ff59.png)
+```sh
+git clone git@github.com:AbhijnanVegi/dotfiles.git ~/code/dotfiles
+cd ~/code/dotfiles
+chmod +x install.sh
+./install.sh
+```
 
+`install.sh` backs up any existing targets to `~/.dotfiles-backup-<timestamp>/` and symlinks all tracked configs into `$HOME`.
+
+## Key Dependencies
+
+- **Compositor & session:** `hyprland`, `uwsm`, `xdg-desktop-portal-hyprland`, `hyprlock`, `hypridle`, `hyprsunset`, `hyprpicker`, `hypr-kdeconnect-fix-git`
+- **Shell & bars:** `noctalia` (plus `cava` optional, `slurp`, `tesseract`, `zbar`, `qrencode`, `gpu-screen-recorder`/`wl-screenrec` for Screen Toolkit)
+- **Apps & utilities:** `kitty`, `fuzzel`, `fcitx5`, `nautilus`, `playerctl`, `wl-clipboard`, `btop`, `bluetui`, `pavucontrol`, `CaskaydiaMono Nerd Font`

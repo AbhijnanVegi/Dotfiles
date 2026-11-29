@@ -1,0 +1,360 @@
+config_version = 20
+
+[bar]
+order = [ "main", "side" ]
+
+    [bar.main]
+    center = [ "clock" ]
+    end = [ "bar", "media", "tray", "notifications", "clipboard", "bar_2", "bluetooth", "volume", "keybinds", "widget", "control-center", "session" ]
+    margin_edge = 0
+    margin_ends = 0
+    padding = 20
+    radius = 7
+    start = [ "launcher", "status", "workspaces", "toggle", "sysmon", "temp" ]
+    thickness = 30
+
+    [bar.side]
+    auto_hide = true
+    center = [ "summary", "nightlight" ]
+    enabled = true
+    end = [ "network", "taskbar" ]
+    position = "right"
+    reserve_space = false
+    show_on_workspace_switch = false
+    start = [ "file-search", "screenshot" ]
+
+[desktop_widgets]
+schema_version = 2
+widget_order = [
+    "desktop-widget-0000000000000002",
+    "desktop-widget-0000000000000003",
+    "desktop-widget-0000000000000005",
+    "desktop-widget-0000000000000006"
+]
+
+    [desktop_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = false
+
+    [desktop_widgets.widget.desktop-widget-0000000000000002]
+    box_height = 272.0
+    box_width = 560.0
+    cx = 1280.0
+    cy = 296.0
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "clock"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000002.settings]
+        background = false
+        background_opacity = 0.17999999999999999
+
+    [desktop_widgets.widget.desktop-widget-0000000000000003]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 1280.0
+    cy = 720.0
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "fancy_audio_visualizer"
+
+        [desktop_widgets.widget.desktop-widget-0000000000000003.settings]
+        background = false
+
+    [desktop_widgets.widget.desktop-widget-0000000000000005]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 2387.0
+    cy = 112.0
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "media_player"
+
+    [desktop_widgets.widget.desktop-widget-0000000000000006]
+    box_height = 0.0
+    box_width = 0.0
+    cx = 320.0
+    cy = 1229.0
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "calendar"
+
+[lockscreen_widgets]
+enabled = true
+schema_version = 2
+widget_order = [
+    "lockscreen-widget-0000000000000003",
+    "lockscreen-login-box@FALLBACK",
+    "lockscreen-login-box@DP-2",
+    "lockscreen-login-box@DP-1",
+    "lockscreen-widget-0000000000000002",
+    "lockscreen-widget-0000000000000004"
+]
+
+    [lockscreen_widgets.grid]
+    cell_size = 16
+    major_interval = 4
+    visible = false
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-1"]
+    box_height = 196.0
+    box_width = 800.0
+    cx = 1280.0
+    cy = 1258.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-1".settings]
+        background_color = "outline_variant"
+        background_opacity = 0.32000000000000001
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@DP-2"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 1280.0
+    cy = 1262.0
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@DP-2".settings]
+        background_color = "outline_variant"
+        background_opacity = 0.32000000000000001
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = false
+        show_weather = true
+
+    [lockscreen_widgets.widget."lockscreen-login-box@FALLBACK"]
+    box_height = 196.0
+    box_width = 810.0
+    cx = 960.0
+    cy = 898.0
+    output = "FALLBACK"
+    placement_height = 1080.0
+    placement_width = 1920.0
+    rotation = 0.0
+    type = "login_box"
+
+        [lockscreen_widgets.widget."lockscreen-login-box@FALLBACK".settings]
+        background_color = "surface_container"
+        background_opacity = 0.88
+        background_radius = 12.0
+        center_password_text = false
+        input_opacity = 1.0
+        input_radius = 6.0
+        layout = "regular"
+        show_caps_lock = true
+        show_keyboard_layout = true
+        show_login_button = true
+        show_media = true
+        show_session_buttons = true
+        show_unlock_hint = true
+        show_weather = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000002]
+    box_height = 256.0
+    box_width = 560.0
+    cx = 1280.0
+    cy = 336.0
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "clock"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000002.settings]
+        background = false
+        color = "primary"
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000003]
+    box_height = 96.0
+    box_width = 816.0
+    cx = 1280.0
+    cy = 1116.0
+    output = "DP-2"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "audio_visualizer"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000003.settings]
+        background = false
+        bands = 32
+        centered = false
+        mirrored = false
+        reversed = true
+        show_when_idle = true
+
+    [lockscreen_widgets.widget.lockscreen-widget-0000000000000004]
+    box_height = 96.0
+    box_width = 816.0
+    cx = 1280.0
+    cy = 1112.0
+    output = "DP-1"
+    placement_height = 1440.0
+    placement_width = 2560.0
+    rotation = 0.0
+    type = "audio_visualizer"
+
+        [lockscreen_widgets.widget.lockscreen-widget-0000000000000004.settings]
+        background = false
+        bands = 32
+        centered = false
+        mirrored = false
+        reversed = true
+        show_when_idle = true
+
+[nightlight]
+force = false
+temperature_day = 6500
+temperature_night = 4000
+
+[plugin_settings."davemhammer/obsidian"]
+vault_path = "/home/vegi/Documents/Zero"
+
+[plugins]
+auto_update = "official"
+enabled = [
+    "noctalia/bitwarden",
+    "rylos/tailnet",
+    "icefish/phone-connect",
+    "noctalia/bongocat",
+    "davemhammer/obsidian",
+    "tmelik/system-monitor",
+    "kenn/keybind-cheatsheet",
+    "alexander/screen-toolkit",
+    "cleboost/ssh-launcher",
+    "nightwatch75/file-search",
+    "maddingo/hypr-layout-switcher",
+    "vegi/tmux",
+    "linux-fertxo/hyprland-visual-editor",
+    "noctalia/screen_recorder",
+    "soulmanyes/workspace-restore"
+]
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/official-plugins"
+    name = "official"
+
+    [[plugins.source]]
+    kind = "git"
+    location = "https://github.com/noctalia-dev/community-plugins"
+    name = "community"
+
+    [[plugins.source]]
+    kind = "path"
+    location = "/home/vegi/code/noct-plugin"
+    name = "local-dev"
+
+[shell]
+panel_anchor_bar = "main"
+polkit_agent = true
+screen_time_enabled = true
+
+    [shell.launcher]
+    category_icons_only = true
+    search_position = "top"
+    show_session_button = false
+    show_settings_button = false
+    width = 680
+
+    [shell.panel]
+    floating_layer = "top"
+
+    [shell.screen_corners]
+    enabled = true
+
+    [shell.screenshot]
+    save_to_file = false
+
+[theme]
+builtin = "Nord"
+community_palette = "Doomed"
+mode = "dark"
+source = "builtin"
+wallpaper_scheme = "m3-rainbow"
+
+    [theme.templates]
+    builtin_ids = [ "hyprland", "kitty", "qt" ]
+    community_ids = [ "opencode", "zen-browser", "neovim", "zed" ]
+
+[wallpaper]
+directory = "/home/vegi/Pictures/Wallpapers"
+
+    [wallpaper.default]
+    path = "/home/vegi/Pictures/Wallpapers/5l4uwmk2d5oh1.jpeg"
+
+    [wallpaper.last]
+    path = "/home/vegi/Pictures/Wallpapers/5l4uwmk2d5oh1.jpeg"
+
+    [wallpaper.monitors.DP-1]
+    path = "/home/vegi/Pictures/Wallpapers/5l4uwmk2d5oh1.jpeg"
+
+    [wallpaper.monitors.DP-2]
+    path = "/home/vegi/Pictures/Wallpapers/5l4uwmk2d5oh1.jpeg"
+
+[widget.bar]
+type = "icefish/phone-connect:bar"
+
+[widget.bar_2]
+type = "rylos/tailnet:bar"
+
+[widget.file-search]
+type = "nightwatch75/file-search:file-search"
+
+[widget.keybinds]
+type = "kenn/keybind-cheatsheet:keybinds"
+
+[widget.nightlight.actions]
+left = "nightlight-force-toggle"
+
+[widget.status]
+type = "davemhammer/obsidian:status"
+
+[widget.summary]
+type = "tmelik/system-monitor:summary"
+
+[widget.sysmon]
+visualization = "graph"
+
+[widget.toggle]
+type = "maddingo/hypr-layout-switcher:toggle"
+
+[widget.widget]
+type = "alexander/screen-toolkit:widget"
