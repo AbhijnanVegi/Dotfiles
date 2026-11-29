@@ -4,7 +4,7 @@ After=graphical-session.target
 PartOf=graphical-session.target
 
 [Service]
-ExecStartPre=/bin/sh -c 'hyprctl monitors -j | jq -e "any(.[]; .name == \"VNC\")" >/dev/null || hyprctl output create headless VNC'
+ExecStartPre=/bin/sh -c 'hyprctl monitors | grep -q "^Monitor VNC " || hyprctl output create headless VNC'
 ExecStart=/usr/bin/wayvnc -o VNC -g -f 60 -r
 Restart=on-failure
 RestartSec=3s
