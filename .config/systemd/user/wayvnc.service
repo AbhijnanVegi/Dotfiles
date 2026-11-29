@@ -1,10 +1,11 @@
 [Unit]
-Description=VNC server for Hyprland (Tailscale)
+Description=VNC server for Hyprland (Tailscale headless display)
 After=graphical-session.target
 PartOf=graphical-session.target
 
 [Service]
-ExecStart=/usr/bin/wayvnc -o DP-2 -g -f 60 -r
+ExecStartPre=/bin/sh -c 'hyprctl monitors -j | jq -e "any(.[]; .name == \"VNC\")" >/dev/null || hyprctl output create headless VNC'
+ExecStart=/usr/bin/wayvnc -o VNC -g -f 60 -r
 Restart=on-failure
 RestartSec=3s
 
