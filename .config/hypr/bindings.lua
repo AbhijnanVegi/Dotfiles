@@ -28,7 +28,6 @@ hl.on("workspace.created", function(ws)
     end
 end)
 hl.bind("SUPER + GRAVE", hl.dsp.workspace.toggle_special("terminal"), { desc = "Dropdown terminal" })
-hl.bind("SUPER + SHIFT + RETURN", hl.dsp.exec_cmd(browser), { desc = "Browser" })
 hl.bind("SUPER + E", hl.dsp.exec_cmd(file_manager), { desc = "File manager" })
 hl.bind("SUPER + ALT + SHIFT + F", hl.dsp.exec_cmd(file_manager), { desc = "File manager (new)" })
 hl.bind("SUPER + SHIFT + B", hl.dsp.exec_cmd(browser), { desc = "Browser" })
@@ -62,13 +61,3 @@ hl.define_submap("apps", function()
 end)
 
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region"), { desc = "Screenshot" })
-
--- Launcher providers (quick access)
-hl.bind("SUPER + CTRL + SEMICOLON", hl.dsp.exec_cmd("noctalia msg panel-open launcher /session"), { desc = "Session menu" })
-hl.bind("SUPER + CTRL + APOSTROPHE", hl.dsp.exec_cmd("noctalia msg panel-open launcher /wall"), { desc = "Wallpaper picker" })
-hl.bind("SUPER + CTRL + BACKSLASH", hl.dsp.exec_cmd("noctalia msg panel-open launcher /win"), { desc = "Window switcher" })
-
--- Quick control center access
-hl.bind("SUPER + CTRL + S", hl.dsp.exec_cmd("noctalia msg panel-open control-center"), { desc = "Control center" })
-hl.bind("SUPER + CTRL + PERIOD", hl.dsp.exec_cmd("noctalia msg panel-open control-center network"), { desc = "Network settings" })
-hl.bind("SUPER + CTRL + SLASH", hl.dsp.exec_cmd("noctalia msg panel-open control-center bluetooth"), { desc = "Bluetooth settings" })

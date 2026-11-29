@@ -1,8 +1,6 @@
 -- Menus
 hl.bind("SUPER + SPACE", hl.dsp.exec_cmd("noctalia msg panel-open launcher"), { desc = "App launcher" })
 hl.bind("SUPER + CTRL + E", hl.dsp.exec_cmd("noctalia msg panel-open launcher /emo"), { desc = "Emoji picker" })
-hl.bind("SUPER + CTRL + C", hl.dsp.exec_cmd("noctalia msg screenshot-region"), { desc = "Region screenshot" })
-hl.bind("SUPER + SHIFT + code:201", hl.dsp.exec_cmd("noctalia msg panel-open launcher"), { desc = "App launcher" })
 hl.bind("SUPER + ESCAPE", hl.dsp.exec_cmd("noctalia msg panel-open session"), { desc = "Session menu" })
 hl.bind("XF86PowerOff", hl.dsp.exec_cmd("noctalia msg panel-open session"), { desc = "Session menu" })
 hl.bind("XF86Calculator", hl.dsp.exec_cmd("gnome-calculator"), { desc = "Calculator" })
@@ -10,7 +8,6 @@ hl.bind("XF86Calculator", hl.dsp.exec_cmd("gnome-calculator"), { desc = "Calcula
 -- Aesthetics
 hl.bind("SUPER + SHIFT + SPACE", hl.dsp.exec_cmd("noctalia msg bar-toggle"), { desc = "Toggle bar" })
 hl.bind("SUPER + CTRL + SPACE", hl.dsp.exec_cmd("noctalia msg settings-open"), { desc = "Theme selector" })
-hl.bind("SUPER + SHIFT + CTRL + SPACE", hl.dsp.exec_cmd("noctalia msg plugin alexander/screen-toolkit:service all colorPicker"), { desc = "Color picker" })
 hl.bind("SUPER + BACKSPACE", hl.dsp.window.set_prop({ prop = "opaque", value = "toggle" }), { desc = "Toggle transparency" })
 hl.bind("SUPER + SHIFT + BACKSPACE", function()
     local gaps = hl.get_config("general.gaps_in")
@@ -22,7 +19,6 @@ hl.bind("SUPER + CTRL + BACKSPACE", hl.dsp.exec_cmd("noctalia msg panel-open lau
 
 -- Notifications
 hl.bind("SUPER + COMMA", hl.dsp.exec_cmd("noctalia msg notification-clear-active"), { desc = "Dismiss notification" })
-hl.bind("SUPER + SHIFT + COMMA", hl.dsp.exec_cmd("noctalia msg notification-clear-active"), { desc = "Dismiss all notifications" })
 hl.bind("SUPER + CTRL + COMMA", hl.dsp.exec_cmd("noctalia msg notification-dnd-toggle"), { desc = "Toggle do not disturb" })
 hl.bind("SUPER + ALT + COMMA", hl.dsp.exec_cmd("noctalia msg notification-invoke-latest"), { desc = "Invoke notification" })
 
@@ -31,24 +27,18 @@ hl.bind("SUPER + CTRL + N", hl.dsp.exec_cmd("noctalia msg nightlight-force-toggl
 
 -- Captures
 hl.bind("PRINT", hl.dsp.exec_cmd("noctalia msg screenshot-fullscreen"), { desc = "Fullscreen screenshot" })
-hl.bind("ALT + PRINT", hl.dsp.exec_cmd("noctalia msg plugin alexander/screen-toolkit:service all record"), { desc = "Screen record (region)" })
-hl.bind("SUPER + PRINT", hl.dsp.exec_cmd("noctalia msg plugin alexander/screen-toolkit:service all colorPicker"), { desc = "Color picker" })
-hl.bind("SUPER + CTRL + PRINT", hl.dsp.exec_cmd("noctalia msg plugin alexander/screen-toolkit:service all ocr"), { desc = "OCR" })
 
 -- Reload
 hl.bind("SUPER + CTRL + R", hl.dsp.exec_cmd("hyprctl reload"), { desc = "Reload config" })
 hl.bind("SUPER + ALT + R", hl.dsp.exec_cmd("noctalia msg config-reload"), { desc = "Reload noctalia" })
 
--- Date/time & weather
+-- Date/time
 hl.bind("SUPER + CTRL + ALT + T", hl.dsp.exec_cmd("notify-send -u low \"    $(date +\"%A %H:%M  ·  %d %B %Y  ·  Week %V\")\""), { desc = "Show date/time" })
-hl.bind("SUPER + CTRL + ALT + W", hl.dsp.exec_cmd("noctalia msg panel-open control-center"), { desc = "Show weather (in control center)" })
 
 -- Control panels
 hl.bind("SUPER + CTRL + A", hl.dsp.exec_cmd("pavucontrol"), { desc = "Audio settings" })
-hl.bind("SUPER + CTRL + B", hl.dsp.exec_cmd("xdg-terminal-exec bluetui"), { desc = "Bluetooth" })
-hl.bind("SUPER + CTRL + W", hl.dsp.exec_cmd("xdg-terminal-exec nmtui"), { desc = "Network" })
-hl.bind("SUPER + CTRL + T", hl.dsp.exec_cmd("xdg-terminal-exec btop"), { desc = "System monitor" })
-hl.bind("SUPER + CTRL + Y", hl.dsp.exec_cmd("noctalia msg panel-open control-center system"), { desc = "System monitor (noctalia)" })
+hl.bind("SUPER + CTRL + B", hl.dsp.exec_cmd("noctalia msg panel-open control-center bluetooth"), { desc = "Bluetooth settings" })
+hl.bind("SUPER + CTRL + W", hl.dsp.exec_cmd("noctalia msg panel-open control-center network"), { desc = "Network settings" })
 
 -- Zoom
 hl.bind("SUPER + CTRL + EQUAL", function()
@@ -70,11 +60,9 @@ hl.bind("SUPER + CTRL + F", hl.dsp.exec_cmd("noctalia msg panel-open launcher /f
 hl.bind("SUPER + CTRL + K", hl.dsp.exec_cmd("noctalia msg panel-toggle kenn/keybind-cheatsheet:cheatsheet"), { desc = "Keybind cheatsheet" })
 hl.bind("SUPER + CTRL + G", hl.dsp.exec_cmd("noctalia msg panel-toggle maddingo/hypr-layout-switcher:toggle"), { desc = "Layout switcher" })
 hl.bind("SUPER + CTRL + P", hl.dsp.exec_cmd("noctalia msg panel-toggle icefish/phone-connect:details"), { desc = "Phone connect" })
-hl.bind("SUPER + CTRL + U", hl.dsp.exec_cmd("noctalia msg panel-open launcher /win"), { desc = "Window switcher" })
 
 -- Screen toolkit individual tools
 hl.bind("SUPER + SHIFT + P", hl.dsp.exec_cmd("noctalia msg plugin alexander/screen-toolkit:service all toggle"), { desc = "Screen toolkit panel" })
-hl.bind("SUPER + SHIFT + C", hl.dsp.exec_cmd("noctalia msg screenshot-region"), { desc = "Region screenshot (toolkit)" })
 hl.bind("SUPER + SHIFT + R", hl.dsp.exec_cmd("noctalia msg plugin alexander/screen-toolkit:service all record"), { desc = "Screen record (toolkit)" })
 hl.bind("SUPER + SHIFT + X", hl.dsp.exec_cmd("noctalia msg plugin alexander/screen-toolkit:service all colorPicker"), { desc = "Color picker (toolkit)" })
 hl.bind("SUPER + SHIFT + V", hl.dsp.exec_cmd("noctalia msg plugin alexander/screen-toolkit:service all ocr"), { desc = "OCR (toolkit)" })
