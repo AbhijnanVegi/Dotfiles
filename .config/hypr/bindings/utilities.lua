@@ -25,12 +25,8 @@ hl.bind("SUPER + COMMA", hl.dsp.exec_cmd("noctalia msg notification-clear-active
 hl.bind("SUPER + SHIFT + COMMA", hl.dsp.exec_cmd("noctalia msg notification-clear-active"), { desc = "Dismiss all notifications" })
 hl.bind("SUPER + CTRL + COMMA", hl.dsp.exec_cmd("noctalia msg notification-dnd-toggle"), { desc = "Toggle do not disturb" })
 hl.bind("SUPER + ALT + COMMA", hl.dsp.exec_cmd("noctalia msg notification-invoke-latest"), { desc = "Invoke notification" })
-hl.bind("SUPER + SHIFT + ALT + COMMA", hl.dsp.exec_cmd("noctalia msg notification-show Notifications \"Notification history is in the bar\""), { desc = "Notification info" })
 
 -- Toggles
-hl.bind("SUPER + CTRL + I", function()
-    hl.config({ misc = { disable_hyprland_logo = not hl.get_config("misc.disable_hyprland_logo") } })
-end, { desc = "Toggle Hyprland logo" })
 hl.bind("SUPER + CTRL + N", hl.dsp.exec_cmd("noctalia msg nightlight-force-toggle"), { desc = "Toggle night light" })
 
 -- Captures
@@ -55,10 +51,14 @@ hl.bind("SUPER + CTRL + T", hl.dsp.exec_cmd("xdg-terminal-exec btop"), { desc = 
 hl.bind("SUPER + CTRL + Y", hl.dsp.exec_cmd("noctalia msg panel-open control-center system"), { desc = "System monitor (noctalia)" })
 
 -- Zoom
-hl.bind("SUPER + CTRL + Z", function()
-    hl.config({ cursor = { zoom_factor = (hl.get_config("cursor.zoom_factor") or 1) + 1 } })
+hl.bind("SUPER + CTRL + EQUAL", function()
+    hl.config({ cursor = { zoom_factor = (hl.get_config("cursor.zoom_factor") or 1) + 0.5 } })
 end, { desc = "Zoom in" })
-hl.bind("SUPER + CTRL + ALT + Z", function()
+hl.bind("SUPER + CTRL + MINUS", function()
+    local cur = hl.get_config("cursor.zoom_factor") or 1
+    hl.config({ cursor = { zoom_factor = math.max(1, cur - 0.5) } })
+end, { desc = "Zoom out" })
+hl.bind("SUPER + CTRL + 0", function()
     hl.config({ cursor = { zoom_factor = 1 } })
 end, { desc = "Zoom reset" })
 
