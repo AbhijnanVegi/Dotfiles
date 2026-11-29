@@ -12,7 +12,7 @@ local typora = "uwsm-app -- typora --enable-wayland-ime"
 local bitwarden = "uwsm-app -- bitwarden-desktop"
 local chatgpt = "uwsm-app -- zen-browser --new-window https://chatgpt.com"
 local grok = "uwsm-app -- zen-browser --new-window https://grok.com"
-local claude = browser .. " --new-window https://claude.com"
+local claude = browser .. " --ardia-little https://claude.com"
 local gmail = "uwsm-app -- zen-browser --new-window https://gmail.com"
 local whatsapp = "uwsm-app -- zen-browser --new-window https://web.whatsapp.com/"
 
