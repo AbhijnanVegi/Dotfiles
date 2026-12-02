@@ -9,7 +9,7 @@ Desktop configuration for **Hyprland** (Lua config), **Noctalia**, and **UWSM**.
 
 - **Hyprland (`.config/hypr/`):** Lua configuration (`hyprland.lua`, `autostart.lua`, `bindings.lua`, `bindings/*.lua`, `envs.lua`, `input.lua`, `looknfeel.lua`, `monitors.lua`, `noctalia.lua`, `session.lua`, `windows.lua`), window/workspace session restore (`scripts/session.py`), `hypridle.conf`, `hyprlock.conf`, `hyprsunset.conf`, `xdph.conf`, and `shaders/`.
 - **Noctalia (`.config/noctalia/`, `.local/state/noctalia/`):** `config.toml`, `settings.toml` (bars, widgets, theme, nightlight, enabled plugins), and `state.toml`.
-- **Session & Apps (`.config/uwsm/`, `.config/kitty/`, `.config/fuzzel/`, `.config/fcitx5/`, `.config/qt5ct/`, `.config/qt6ct/`, `.config/wayvnc/`, `.config/systemd/user/`):** UWSM environment, Kitty & Fuzzel configs, fcitx5 layout, Qt palette files, `wayvnc` Tailscale VNC server + user service, `.XCompose`, `.bashrc`, `.bash_profile`, and `Pictures/Wallpapers/`.
+- **Session & Apps (`.config/uwsm/`, `.config/kitty/`, `.config/fuzzel/`, `.config/fcitx5/`, `.config/qt5ct/`, `.config/qt6ct/`, `.config/wayvnc/`, `.config/systemd/user/`, `.local/bin/`):** UWSM environment, Kitty & Fuzzel configs, fcitx5 layout, Qt palette files, `wayvnc` Tailscale VNC server + user service, Noctalia quiet-hours timer (`00:00–09:00`), `.XCompose`, `.bashrc`, `.bash_profile`, and `Pictures/Wallpapers/`.
 
 ## Install
 

@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Wait briefly for Noctalia IPC if triggered right at graphical session start
+for _ in 1 2 3 4 5; do
+    if noctalia msg notification-dnd-status >/dev/null 2>&1; then
+        break
+    fi
+    sleep 1
+done
+
+hour=$((10#$(date +%H)))
+if (( hour >= 0 && hour < 9 )); then
+    noctalia msg notification-dnd-set on
+else
+    noctalia msg notification-dnd-set off
+fi

@@ -46,7 +46,10 @@ for file in \
     .config/fcitx5/profile \
     .config/fcitx5/conf/clipboard.conf \
     .config/fcitx5/conf/xcb.conf \
+    .config/systemd/user/noctalia-quiet-hours.service \
+    .config/systemd/user/noctalia-quiet-hours.timer \
     .config/systemd/user/wayvnc.service \
+    .local/bin/noctalia-quiet-hours \
     .local/state/noctalia/settings.toml \
     .local/state/noctalia/state.toml \
     .XCompose \

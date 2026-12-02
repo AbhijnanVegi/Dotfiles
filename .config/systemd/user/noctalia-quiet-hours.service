@@ -1,0 +1,11 @@
+[Unit]
+Description=Sync Noctalia Do Not Disturb for quiet hours (00:00-09:00)
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=oneshot
+ExecStart=/home/vegi/.local/bin/noctalia-quiet-hours
+
+[Install]
+WantedBy=graphical-session.target

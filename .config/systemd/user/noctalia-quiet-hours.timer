@@ -1,0 +1,10 @@
+[Unit]
+Description=Toggle Noctalia Do Not Disturb at 00:00 and 09:00
+
+[Timer]
+OnCalendar=*-*-* 00:00:00
+OnCalendar=*-*-* 09:00:00
+AccuracySec=1s
+
+[Install]
+WantedBy=timers.target
