@@ -1,0 +1,2 @@
+#!/usr/bin/env bash
+exec hyprctl dispatch 'hl.dsp.dpms({ action = "off", monitor = "DP-1" })'
