@@ -49,6 +49,7 @@ for file in \
     .config/systemd/user/noctalia-quiet-hours.service \
     .config/systemd/user/noctalia-quiet-hours.timer \
     .config/systemd/user/wayvnc.service \
+    .local/bin/blank-displays \
     .local/bin/blank-dp1 \
     .local/bin/noctalia-quiet-hours \
     .local/state/noctalia/settings.toml \
