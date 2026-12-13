@@ -33,6 +33,7 @@ for dir in \
     .config/uwsm \
     .config/kitty \
     .config/fuzzel \
+    .config/mpv \
     .config/qt5ct \
     .config/qt6ct \
     .config/wayvnc \
