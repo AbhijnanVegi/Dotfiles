@@ -1,17 +1,229 @@
-#!/usr/bin/env bash
-set -euo pipefail
+#!/usr/bin/env python3
+"""Sync Noctalia Do Not Disturb and Ardia mute state for quiet hours (00:00-09:00 while locked)."""
 
-# Wait briefly for Noctalia IPC if triggered right at graphical session start
-for _ in 1 2 3 4 5; do
-    if noctalia msg notification-dnd-status >/dev/null 2>&1; then
-        break
-    fi
-    sleep 1
-done
+from __future__ import annotations
 
-hour=$((10#$(date +%H)))
-if (( hour >= 0 && hour < 9 )); then
-    noctalia msg notification-dnd-set on
-else
-    noctalia msg notification-dnd-set off
-fi
+import argparse
+import datetime
+import json
+import os
+import re
+import selectors
+import subprocess
+import sys
+import time
+from pathlib import Path
+
+QUIET_START_HOUR = 0
+QUIET_END_HOUR = 9
+
+RUNTIME_DIR = Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp"))
+ACTIVE_FLAG = RUNTIME_DIR / "noctalia-quiet-hours.active"
+ARDIA_MUTED_FLAG = RUNTIME_DIR / "noctalia-quiet-hours.ardia-muted"
+
+NEW_SINK_INPUT_RE = re.compile(r"Event 'new' on sink-input #(\d+)")
+
+
+def run_cmd(cmd: list[str], timeout: float = 5.0) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(cmd, capture_output=True, text=True, timeout=timeout, check=False)
+
+
+def wait_for_noctalia_ipc(attempts: int = 5) -> None:
+    for _ in range(attempts):
+        if run_cmd(["noctalia", "msg", "notification-dnd-status"]).returncode == 0:
+            return
+        time.sleep(1)
+
+
+def get_session_id() -> str | None:
+    session_id = os.environ.get("XDG_SESSION_ID", "").strip()
+    if session_id:
+        return session_id
+    res = run_cmd(["loginctl", "list-sessions", "--no-legend"])
+    if res.returncode != 0:
+        return None
+    for line in res.stdout.splitlines():
+        parts = line.split()
+        if len(parts) >= 6 and parts[5] == "user":
+            return parts[0]
+    return None
+
+
+def is_session_locked() -> bool:
+    res = run_cmd(["noctalia", "msg", "status"])
+    if res.returncode == 0 and res.stdout.strip():
+        try:
+            data = json.loads(res.stdout)
+            if "locked" in data:
+                return bool(data["locked"])
+        except json.JSONDecodeError:
+            pass
+
+    session_id = get_session_id()
+    if session_id:
+        res = run_cmd(["loginctl", "show-session", session_id, "-p", "LockedHint", "--value"])
+        if res.returncode == 0:
+            return res.stdout.strip().lower() == "yes"
+
+    return False
+
+
+def in_quiet_hours() -> bool:
+    hour = datetime.datetime.now().hour
+    return QUIET_START_HOUR <= hour < QUIET_END_HOUR
+
+
+def is_ardia_sink_input(item: dict) -> bool:
+    props = item.get("properties") or {}
+    for key in ("application.name", "application.id", "node.name", "application.process.binary"):
+        if "ardia" in str(props.get(key, "")).lower():
+            return True
+    pid = props.get("application.process.id")
+    if pid and str(pid).isdigit():
+        try:
+            cmdline = Path(f"/proc/{pid}/cmdline").read_bytes()
+            if b"ardia" in cmdline.lower():
+                return True
+        except OSError:
+            pass
+    return False
+
+
+def list_sink_inputs() -> list[dict]:
+    res = run_cmd(["pactl", "-f", "json", "list", "sink-inputs"])
+    if res.returncode != 0 or not res.stdout.strip():
+        return []
+    try:
+        data = json.loads(res.stdout)
+        return data if isinstance(data, list) else []
+    except json.JSONDecodeError:
+        return []
+
+
+def set_ardia_mute(mute: bool, *, target_index: int | None = None) -> int:
+    """Mute or unmute Ardia sink-inputs. Returns number of matching inputs updated."""
+    count = 0
+    for item in list_sink_inputs():
+        idx = item.get("index")
+        if idx is None:
+            continue
+        if target_index is not None and idx != target_index:
+            continue
+        if not is_ardia_sink_input(item):
+            continue
+        count += 1
+        if bool(item.get("mute")) != mute:
+            run_cmd(["pactl", "set-sink-input-mute", str(idx), "1" if mute else "0"])
+    return count
+
+
+def sync_quiet_hours() -> bool:
+    should_be_quiet = in_quiet_hours() and is_session_locked()
+
+    if should_be_quiet:
+        ACTIVE_FLAG.write_text("1\n", encoding="utf-8")
+        run_cmd(["noctalia", "msg", "notification-dnd-set", "on"])
+        if set_ardia_mute(True) > 0:
+            ARDIA_MUTED_FLAG.write_text("1\n", encoding="utf-8")
+    else:
+        ACTIVE_FLAG.write_text("0\n", encoding="utf-8")
+        run_cmd(["noctalia", "msg", "notification-dnd-set", "off"])
+        if set_ardia_mute(False) > 0:
+            ARDIA_MUTED_FLAG.unlink(missing_ok=True)
+
+    return should_be_quiet
+
+
+def handle_new_sink_input(idx: int) -> None:
+    active = ACTIVE_FLAG.exists() and ACTIVE_FLAG.read_text(encoding="utf-8").strip() == "1"
+    if active:
+        if set_ardia_mute(True, target_index=idx) > 0:
+            ARDIA_MUTED_FLAG.write_text("1\n", encoding="utf-8")
+    elif ARDIA_MUTED_FLAG.exists():
+        if set_ardia_mute(False, target_index=idx) > 0:
+            ARDIA_MUTED_FLAG.unlink(missing_ok=True)
+
+
+def start_gdbus_monitor() -> subprocess.Popen[str]:
+    cmd = ["gdbus", "monitor", "--system", "--dest", "org.freedesktop.login1"]
+    session_id = get_session_id()
+    if session_id:
+        cmd.extend(["--object-path", f"/org/freedesktop/login1/session/{session_id}"])
+    return subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1)
+
+
+def start_pactl_subscribe() -> subprocess.Popen[str]:
+    return subprocess.Popen(
+        ["pactl", "subscribe"], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, bufsize=1
+    )
+
+
+def watch() -> None:
+    wait_for_noctalia_ipc(attempts=10)
+    sync_quiet_hours()
+
+    while True:
+        gdbus_proc = start_gdbus_monitor()
+        pactl_proc = start_pactl_subscribe()
+        sel = selectors.DefaultSelector()
+        assert gdbus_proc.stdout is not None
+        assert pactl_proc.stdout is not None
+        sel.register(gdbus_proc.stdout, selectors.EVENT_READ, data="gdbus")
+        sel.register(pactl_proc.stdout, selectors.EVENT_READ, data="pactl")
+
+        pending_sync_at: float | None = None
+
+        try:
+            while True:
+                timeout = None
+                if pending_sync_at is not None:
+                    timeout = max(0.0, pending_sync_at - time.monotonic())
+
+                events = sel.select(timeout=timeout)
+                if not events and pending_sync_at is not None:
+                    pending_sync_at = None
+                    sync_quiet_hours()
+                    continue
+
+                for key, _ in events:
+                    line = key.fileobj.readline()
+                    if not line:
+                        raise EOFError(f"{key.data} stream closed")
+
+                    if key.data == "gdbus":
+                        if any(tok in line for tok in ("Lock", "Unlock", "LockedHint")):
+                            # Brief debounce so Noctalia finishes updating its lock state
+                            pending_sync_at = time.monotonic() + 0.25
+                    elif key.data == "pactl":
+                        match = NEW_SINK_INPUT_RE.search(line)
+                        if match:
+                            handle_new_sink_input(int(match.group(1)))
+        except EOFError:
+            pass
+        finally:
+            sel.close()
+            for proc in (gdbus_proc, pactl_proc):
+                proc.terminate()
+                try:
+                    proc.wait(timeout=2)
+                except subprocess.TimeoutExpired:
+                    proc.kill()
+        time.sleep(2)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--watch", action="store_true", help="Watch lock/unlock and PipeWire sink-input events")
+    args = parser.parse_args()
+
+    if args.watch:
+        watch()
+        return 0
+
+    wait_for_noctalia_ipc()
+    sync_quiet_hours()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

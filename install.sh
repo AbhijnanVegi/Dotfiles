@@ -50,6 +50,7 @@ for file in \
     .config/mimeapps.list \
     .config/systemd/user/noctalia-quiet-hours.service \
     .config/systemd/user/noctalia-quiet-hours.timer \
+    .config/systemd/user/noctalia-quiet-hours-watch.service \
     .config/systemd/user/wayvnc.service \
     .local/bin/blank-displays \
     .local/bin/blank-dp1 \

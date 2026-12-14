@@ -1,0 +1,13 @@
+[Unit]
+Description=Watch lock/unlock and Ardia audio for Noctalia quiet hours (00:00-09:00)
+After=graphical-session.target pipewire-pulse.service
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/home/vegi/.local/bin/noctalia-quiet-hours --watch
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target
